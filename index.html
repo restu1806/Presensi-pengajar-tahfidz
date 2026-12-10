@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Absensi Pengajar Tahfidz</title>
+
+  <meta name="theme-color" content="#166534">
+  <meta name="description" content="Aplikasi Absensi Pengajar Tahfidz">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background: #f0fdf4;
+    }
+
+    iframe {
+      width: 100%;
+      height: 100vh;
+      border: none;
+      display: block;
+    }
+
+    #loading {
+      text-align: center;
+      padding: 40px 15px;
+      color: #166534;
+    }
+  </style>
+</head>
+
+<body>
+
+<div id="loading">
+  <h3>Absensi Pengajar Tahfidz</h3>
+  <p>Memuat aplikasi, silakan tunggu...</p>
+</div>
+
+<iframe id="app" style="display:none;"></iframe>
+
+<script>
+  const APP_URL = "https://script.google.com/macros/s/AKfycbySVqVDtSe2mlRqGAoohAuEmFeKcO7QE6TLKLqzGcmx7ZxhPOCgnXH0wfxvRtIGkfw20g/exec";
+
+  const params = new URLSearchParams(window.location.search);
+
+  let pengajar = params.get("pengajar");
+  let cabang = params.get("cabang");
+
+  if (pengajar) {
+    localStorage.setItem("pengajar", pengajar);
+  }
+
+  if (cabang) {
+    localStorage.setItem("cabang", cabang);
+  }
+
+  pengajar = pengajar || localStorage.getItem("pengajar") || "";
+  cabang = cabang || localStorage.getItem("cabang") || "";
+
+  const url = new URL(APP_URL);
+
+  if (pengajar) url.searchParams.set("pengajar", pengajar);
+  if (cabang) url.searchParams.set("cabang", cabang);
+
+  const iframe = document.getElementById("app");
+
+  iframe.src = url.toString();
+
+  iframe.onload = function() {
+    document.getElementById("loading").style.display = "none";
+    iframe.style.display = "block";
+  };
+</script>
+
+</body>
+</html>
