@@ -1,0 +1,19 @@
+{
+  "name": "Absensi Pengajar Tahfidz",
+  "short_name": "Absensi Tahfidz",
+  "description": "Aplikasi Absensi Pengajar Tahfidz",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f0fdf4",
+  "theme_color": "#166534",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
