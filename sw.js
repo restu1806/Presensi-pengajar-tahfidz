@@ -1,4 +1,4 @@
-const CACHE_NAME = "absensi-pengajar-v2";
+const CACHE_NAME = "absensi-pengajar-v3";
 
 const FILES_TO_CACHE = [
   "./",
@@ -8,16 +8,24 @@ const FILES_TO_CACHE = [
   "./icon-512.png"
 ];
 
+// Instalasi Service Worker
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) =>
-      cache.addAll(FILES_TO_CACHE)
-    )
+    caches.open(CACHE_NAME).then(async (cache) => {
+      for (const file of FILES_TO_CACHE) {
+        try {
+          await cache.add(file);
+        } catch (error) {
+          console.log("Gagal menyimpan cache:", file);
+        }
+      }
+    })
   );
 
   self.skipWaiting();
 });
 
+// Aktivasi Service Worker
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
@@ -32,12 +40,13 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
+// Mengatur permintaan halaman
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
 
   const url = new URL(event.request.url);
 
-  // Jangan mengganggu komunikasi Google Apps Script.
+  // Tidak mengganggu Google Apps Script
   if (url.origin !== self.location.origin) return;
 
   event.respondWith(
@@ -45,12 +54,25 @@ self.addEventListener("fetch", (event) => {
       .then((response) => {
         if (response.ok) {
           const copy = response.clone();
+
           caches.open(CACHE_NAME).then((cache) => {
             cache.put(event.request, copy);
           });
         }
+
         return response;
       })
-      .catch(() => caches.match(event.request))
+      .catch(async () => {
+        const cached = await caches.match(event.request);
+
+        if (cached) return cached;
+
+        return new Response("Halaman tidak tersedia.", {
+          status: 503,
+          headers: {
+            "Content-Type": "text/plain"
+          }
+        });
+      })
   );
 });
