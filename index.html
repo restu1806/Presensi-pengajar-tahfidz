@@ -95,6 +95,27 @@
     });
   }
 </script>
+<script>
+function tesKoneksiAPI(data) {
+  console.log("Respons API:", data);
 
+  if (data.status === "success") {
+    alert("GitHub berhasil terhubung dengan Apps Script!");
+  } else {
+    alert("Koneksi API gagal.");
+  }
+}
+
+const script = document.createElement("script");
+
+script.src =
+  "https://script.google.com/macros/s/AKfycbySVqVDtSe2mlRqGAoohAuEmFeKcO7QE6TLKLqzGcmx7ZxhPOCgnXH0wfxvRtIGkfw20g/exec?api=ping&callback=tesKoneksiAPI";
+
+script.onerror = function() {
+  alert("Tidak berhasil menghubungi API.");
+};
+
+document.body.appendChild(script);
+</script>
 </body>
 </html>
