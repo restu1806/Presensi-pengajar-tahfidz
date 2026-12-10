@@ -1,7 +1,7 @@
 {
   "name": "Absensi Pengajar Tahfidz",
   "short_name": "Absensi Tahfidz",
-  "description": "Aplikasi Absensi Pengajar Tahfidz",
+  "description": "Aplikasi Presensi Harian Pengajar Tahfidz Al-Bahjah",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
