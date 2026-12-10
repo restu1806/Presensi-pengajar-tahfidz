@@ -116,6 +116,36 @@ script.onerror = function() {
 };
 
 document.body.appendChild(script);
+  // Mengambil daftar pengajar dan cabang dari API
+function tampilkanDataAPI(result) {
+  if (result.status === "success") {
+    console.log("Daftar Cabang:", result.data.branches);
+    console.log("Daftar Pengajar:", result.data.teachers);
+
+    alert(
+      "Koneksi data berhasil!\n\n" +
+      "Jumlah Cabang: " + result.data.branches.length + "\n" +
+      "Jumlah Pengajar: " + result.data.teachers.length
+    );
+  } else {
+    alert("Gagal mengambil data dari API.");
+  }
+}
+
+function ambilDataAPI() {
+  const script = document.createElement("script");
+
+  script.src =
+    "https://script.google.com/macros/s/AKfycbySVqVDtSe2mlRqGAoohAuEmFeKcO7QE6TLKLqzGcmx7ZxhPOCgnXH0wfxvRtIGkfw20g/exec?api=lists&callback=tampilkanDataAPI";
+
+  script.onerror = function() {
+    alert("Gagal menghubungi API.");
+  };
+
+  document.body.appendChild(script);
+}
+
+ambilDataAPI();
 </script>
 </body>
 </html>
